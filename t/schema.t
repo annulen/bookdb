@@ -85,7 +85,9 @@ subtest 'unique' => sub {
 
     like exception { $tags->create({ name => 'sci-fi' }) }, qr/UNIQUE constraint/, 'duplicate tags are forbidden';
 
-    ok $books->find({ filename => 'dune.epub' }, { key => 'book_filename' }), 'find by unique index works';
+    like exception {
+        $books->create({ title => 'Dune', author => 'Herbert', filename => 'dune.epub' })
+    }, qr/UNIQUE constraint/, 'duplicate filename is forbidden';
 };
 
 subtest 'cascade: Row->delete' => sub {
